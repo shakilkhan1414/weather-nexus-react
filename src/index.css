@@ -113,9 +113,9 @@ dialog {
 }
 
 /* Radar map. The :root prefix outranks Leaflet's stylesheet, which loads later. */
-:root .leaflet-container { background: var(--well); font: inherit; border-radius: 1rem; z-index: 0; }
-:root .leaflet-control-attribution { background: var(--solid); color: var(--mute); }
-:root .leaflet-control-attribution a { color: var(--accent); }
+:root .leaflet-container { background: var(--well); font: inherit; font-size: 0.75rem; border-radius: 1rem; z-index: 0; }
+:root .leaflet-container .leaflet-control-attribution { background: var(--solid); color: var(--mute); }
+:root .leaflet-container .leaflet-control-attribution a { color: var(--accent); }
 :root .leaflet-bar a { background: var(--solid); color: var(--ink); border-color: var(--line); }
 .map-dark .base-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9); }
 
