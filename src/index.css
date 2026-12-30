@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+/* Colour tokens. The chart colours are a colour-blind-checked set for both themes. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e8eef8, #0a0f1d);
+  --card: light-dark(rgb(255 255 255 / 0.86), rgb(20 26 43 / 0.82));
+  --solid: light-dark(#ffffff, #141a2b);
+  --well: light-dark(rgb(15 30 60 / 0.06), rgb(255 255 255 / 0.07));
+  --line: light-dark(rgb(15 30 60 / 0.13), rgb(255 255 255 / 0.12));
+  --ink: light-dark(#0f1a2e, #f1f5fd);
+  --mute: light-dark(#4b5a73, #a9b5cb);
+  --accent: light-dark(#1b5fc4, #6db3ff);
+  --on-accent: light-dark(#ffffff, #0a0f1d);
+  --series-1: light-dark(#f47230, #e76624);
+  --series-2: light-dark(#257de0, #338ced);
+  --series-3: light-dark(#00b894, #00a888);
+  --good: #0aac23;
+  --warning: #fbb315;
+  --serious: #f18a59;
+  --critical: #dc3c3d;
+  accent-color: var(--accent);
+  scrollbar-color: light-dark(#7486a5, #64748f) transparent;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-solid: var(--solid);
+  --color-well: var(--well);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: 'Exo Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+  body { background: var(--page); color: var(--ink); min-height: 100dvh; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@layer components {
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    padding: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+    min-width: 0;
+    @supports (backdrop-filter: blur(1px)) { backdrop-filter: blur(18px) saturate(1.3); }
+  }
+  /* Below the fold only: skips layout and paint until the card is close to the viewport. */
+  .deferred { content-visibility: auto; contain-intrinsic-size: auto none auto 22rem; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 2.75rem; min-width: 2.75rem; padding: 0 0.75rem;
+    border-radius: 0.875rem; border: 1px solid var(--line); background: var(--card);
+    font-weight: 600; transition: background-color 0.15s, border-color 0.15s;
+    &:hover:not(:disabled) { border-color: var(--accent); }
+    &:disabled { opacity: 0.6; }
+  }
+  .btn-primary { background: var(--accent); color: var(--on-accent); border-color: transparent; padding-inline: 1.25rem; }
+
+  .segmented {
+    display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 0.875rem; background: var(--well);
+    overflow-x: auto; scrollbar-width: none;
+    & > button {
+      flex: 1 0 auto; min-height: 2.25rem; padding: 0 0.75rem; border-radius: 0.625rem;
+      font-size: 0.875rem; font-weight: 600; color: var(--mute); white-space: nowrap;
+      &:hover { color: var(--ink); }
+      &:focus-visible { outline-offset: -2px; }
+      &:is([aria-pressed='true'], [aria-checked='true']) {
+        background: var(--solid); color: var(--ink); box-shadow: 0 0 0 1px var(--line);
+      }
+    }
+  }
+  @media (pointer: coarse) { .segmented > button { min-height: 2.75rem; } }
+
+  .skeleton {
+    background: var(--well); border-radius: 0.75rem;
+    @media (prefers-reduced-motion: no-preference) { animation: pulse 1.6s ease-in-out infinite; }
+  }
+}
+@keyframes pulse { 50% { opacity: 0.45; } }
+
+/* Sky behind the page, chosen by current conditions. */
+.sky {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, light-dark(var(--l1), var(--d1)), light-dark(var(--l2), var(--d2)) 45%, var(--page));
+  --l1: #9db9dd; --l2: #cfdcee; --d1: #1c2a4a; --d2: #121a30;
+  &[data-sky='clear'] { --l1: #6db4f5; --l2: #c3e0fb; --d1: #14508f; --d2: #112a52; }
+  &[data-sky='partly'] { --l1: #86bdf0; --l2: #cfe2f7; --d1: #1f4a7d; --d2: #132647; }
+  &[data-sky='fog'] { --l1: #b9c2cf; --l2: #dbe1ea; --d1: #323c4d; --d2: #1a2230; }
+  &[data-sky='drizzle'], &[data-sky='rain'] { --l1: #8ba4c4; --l2: #c4d1e3; --d1: #1d3452; --d2: #111d33; }
+  &[data-sky='snow'] { --l1: #b7cfe8; --l2: #e3edf7; --d1: #30465f; --d2: #19263a; }
+  &[data-sky='storm'] { --l1: #8d8fb8; --l2: #c6c8de; --d1: #2c2450; --d2: #161530; }
+  &[data-night='true'] { --d1: #0f1836; --d2: #0b1124; }
+}
+
+dialog {
+  margin: auto; color: var(--ink); background: var(--solid); border: 1px solid var(--line);
+  border-radius: 1.5rem; width: min(32rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem);
+  overscroll-behavior: contain;
+  &::backdrop { background: rgb(0 0 0 / 0.55); }
+}
+
+/* Radar map. The :root prefix outranks Leaflet's stylesheet, which loads later. */
+:root .leaflet-container { background: var(--well); font: inherit; border-radius: 1rem; z-index: 0; }
+:root .leaflet-control-attribution { background: var(--solid); color: var(--mute); }
+:root .leaflet-control-attribution a { color: var(--accent); }
+:root .leaflet-bar a { background: var(--solid); color: var(--ink); border-color: var(--line); }
+.map-dark .base-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9); }
+
+@media (forced-colors: active) {
+  .card, .btn { border: 1px solid CanvasText; }
+  .segmented > button:is([aria-pressed='true'], [aria-checked='true']) { outline: 2px solid Highlight; }
+}
+@media print { .sky, header, .no-print { display: none; } }

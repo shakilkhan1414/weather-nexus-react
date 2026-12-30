@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0a0f1d" />
+    <title>Weather Nexus</title>
+    <meta name="description" content="Forecasts up to 16 days, live radar, air quality, model comparison and climate context for any place." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="preconnect" href="https://api.open-meteo.com" crossorigin />
+    <script>
+      // Apply a saved theme before first paint.
+      try {
+        document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('weather-nexus:settings')).theme;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Weather Nexus needs JavaScript to load the forecast.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
